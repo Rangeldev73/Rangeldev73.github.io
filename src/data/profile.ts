@@ -17,8 +17,8 @@ export const profile = {
   photo: profilePhoto as ImageMetadata | null,
   // Resume PDFs in public/ (e.g. '/resume-en.pdf'). While null, the button is hidden.
   resume: {
-    en: null,
-    pt: null,
+    en: '/joaquim-rangel-resume-en.pdf',
+    pt: '/joaquim-rangel-curriculo-pt.pdf',
   } as Record<Lang, string | null>,
 };
 
