@@ -1,0 +1,17 @@
+title: Price Monitor
+featured: false
+order: 10
+summary:
+  en: Scrapes product prices on a schedule, stores the price history and alerts when a price drops.
+  pt: Coleta preços de produtos periodicamente, guarda o histórico e avisa quando o preço cai.
+highlights:
+  en:
+    - Layered Python project with a Repository pattern over raw SQL
+    - One failing product never stops the batch
+  pt:
+    - Projeto Python em camadas com padrão Repository sobre SQL puro
+    - Um produto com falha não interrompe o lote
+stack: [Python 3.13, BeautifulSoup, SQLite, pandas]
+repos:
+  - label: GitHub
+    url: https://github.com/Rangeldev73/price-monitor

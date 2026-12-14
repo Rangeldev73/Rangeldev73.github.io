@@ -1,0 +1,57 @@
+---
+// Lists every project from src/content/projects/, split into featured and others.
+// To add a project, create a new .yaml file there.
+import { getCollection } from 'astro:content';
+import { type Lang, useTranslations } from '../i18n/ui';
+import { profile } from '../data/profile';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.featured);
+const others = all.filter((p) => !p.data.featured);
+---
+
+<section id="projects" class="section container">
+  <h2>{t('projects.title')}</h2>
+  <div class="grid">
+    {featured.map((project) => <ProjectCard project={project} lang={lang} />)}
+  </div>
+
+  {
+    others.length > 0 && (
+      <>
+        <h3 class="subtitle">{t('projects.more')}</h3>
+        <div class="grid">
+          {others.map((project) => <ProjectCard project={project} lang={lang} compact />)}
+        </div>
+      </>
+    )
+  }
+
+  <p class="all">
+    <a href={`${profile.github}?tab=repositories`} target="_blank" rel="noopener">{t('projects.all')} →</a>
+  </p>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 1.25rem;
+  }
+  .subtitle {
+    margin: 2.5rem 0 1rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .all {
+    margin-top: 1.5rem;
+  }
+</style>

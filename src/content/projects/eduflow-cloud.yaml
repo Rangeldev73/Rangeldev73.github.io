@@ -1,0 +1,19 @@
+title: EduFlow Cloud
+featured: true
+order: 1
+summary:
+  en: Cloud-native online learning platform where a student enrolls in a course, completes it and automatically receives a certificate. 7 Spring Boot modules on a real Spring Cloud stack.
+  pt: Plataforma de ensino online cloud-native em que o aluno se matricula, conclui o curso e recebe o certificado automaticamente. 7 módulos Spring Boot sobre uma stack Spring Cloud real.
+highlights:
+  en:
+    - Service discovery with Eureka, API Gateway and Git-backed Config Server refreshed at runtime with Spring Cloud Bus
+    - Transactional Outbox to solve the dual-write between database commit and message publish
+    - End-to-end tracing across HTTP and RabbitMQ hops with Micrometer Tracing and Zipkin
+  pt:
+    - Service discovery com Eureka, API Gateway e Config Server em Git, atualizado em tempo de execução com Spring Cloud Bus
+    - Transactional Outbox para resolver o dual-write entre o commit no banco e a publicação da mensagem
+    - Rastreamento ponta a ponta entre chamadas HTTP e RabbitMQ com Micrometer Tracing e Zipkin
+stack: [Java 21, Spring Boot, Spring Cloud, RabbitMQ, PostgreSQL, Flyway, Resilience4j, Zipkin, Docker Compose]
+repos:
+  - label: GitHub
+    url: https://github.com/Rangeldev73/eduflow-cloud

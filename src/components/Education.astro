@@ -1,0 +1,52 @@
+---
+import { type Lang, useTranslations } from '../i18n/ui';
+import { education, spokenLanguages } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="education" class="section container">
+  <h2>{t('education.title')}</h2>
+  {
+    education.map((item) => (
+      <div class="item">
+        <h3>{item.title[lang]}</h3>
+        <p class="place">{item.place}</p>
+        <p class="meta">
+          {item.period[lang]}
+          {item.detail && <> · {item.detail[lang]}</>}
+        </p>
+      </div>
+    ))
+  }
+  <h3 class="langs-title">{t('education.languages')}</h3>
+  <p class="meta">{spokenLanguages[lang].join(' · ')}</p>
+</section>
+
+<style>
+  .item {
+    padding-left: 1rem;
+    border-left: 3px solid var(--accent);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .place {
+    margin: 0.2rem 0;
+  }
+  .meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .langs-title {
+    margin-top: 2rem;
+    margin-bottom: 0.4rem;
+  }
+</style>

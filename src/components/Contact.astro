@@ -1,0 +1,63 @@
+---
+import { type Lang, useTranslations } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="contact" class="section container">
+  <h2>{t('contact.title')}</h2>
+  <p class="prose">{t('contact.text')}</p>
+
+  <div class="email">
+    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    <button type="button" class="btn small" data-copy={profile.email} data-copied-label={t('contact.copied')}>
+      {t('contact.copy')}
+    </button>
+  </div>
+
+  <ul class="links">
+    <li><a class="btn" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a class="btn" href={profile.github} target="_blank" rel="noopener">GitHub</a></li>
+  </ul>
+</section>
+
+<script>
+  // Runs in the browser. Copies the email to the clipboard.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy]');
+
+  buttons.forEach((button) => {
+    const originalLabel = button.textContent ?? '';
+    button.addEventListener('click', async () => {
+      const text = button.dataset.copy ?? '';
+      await navigator.clipboard.writeText(text);
+      button.textContent = button.dataset.copiedLabel ?? originalLabel;
+      setTimeout(() => (button.textContent = originalLabel), 2000);
+    });
+  });
+</script>
+
+<style>
+  .email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .links {
+    display: flex;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

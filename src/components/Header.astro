@@ -1,0 +1,99 @@
+---
+import { type Lang, homePath, useTranslations } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang: Lang = lang === 'en' ? 'pt' : 'en';
+
+const links = [
+  { href: '#about', label: t('nav.about') },
+  { href: '#projects', label: t('nav.projects') },
+  { href: '#skills', label: t('nav.skills') },
+  { href: '#education', label: t('nav.education') },
+  { href: '#contact', label: t('nav.contact') },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={homePath(lang)}>{profile.name}</a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="lang-switch" href={homePath(otherLang)} hreflang={otherLang} lang={otherLang}>
+      {otherLang === 'pt' ? 'PT' : 'EN'}
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 3.5rem;
+  }
+  .brand {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  nav {
+    margin-left: auto;
+  }
+  ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+  }
+  nav a:hover {
+    color: var(--text);
+  }
+  .lang-switch {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .lang-switch:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  @media (max-width: 720px) {
+    nav {
+      display: none;
+    }
+    .lang-switch {
+      margin-left: auto;
+    }
+  }
+</style>

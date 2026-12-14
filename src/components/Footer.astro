@@ -1,0 +1,26 @@
+---
+import { type Lang, useTranslations } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="container">
+  <p>© {year} {profile.name} · {profile.location} · {t('footer.built')}</p>
+</footer>
+
+<style>
+  footer {
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

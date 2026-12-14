@@ -1,0 +1,22 @@
+title: Rajo Finance
+featured: true
+order: 4
+summary:
+  en: Personal finance app in daily use, with a Spring Boot REST API and a React frontend, deployed on Railway and Vercel.
+  pt: App de finanças pessoais em uso no dia a dia, com API REST em Spring Boot e frontend em React, publicado no Railway e na Vercel.
+highlights:
+  en:
+    - JWT authentication in an httpOnly cookie and invite-only registration
+    - Rate limiting with Bucket4j and per-user data isolation
+    - Transactions, categories and financial goals, responsive on mobile and desktop
+  pt:
+    - Autenticação JWT em cookie httpOnly e cadastro somente por convite
+    - Rate limiting com Bucket4j e isolamento de dados por usuário
+    - Transações, categorias e metas financeiras, responsivo no celular e no desktop
+stack: [Java 21, Spring Boot, Spring Security, PostgreSQL, Docker, React, Vite, Tailwind]
+repos:
+  - label: API
+    url: https://github.com/Rangeldev73/finance-api
+  - label: Frontend
+    url: https://github.com/Rangeldev73/finance-frontend
+demo: https://rajo-finance.vercel.app

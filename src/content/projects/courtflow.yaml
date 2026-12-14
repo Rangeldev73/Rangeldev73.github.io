@@ -1,0 +1,19 @@
+title: CourtFlow
+featured: true
+order: 3
+summary:
+  en: Sports court booking API that guarantees two people can never book the same court for overlapping slots, even under concurrent requests.
+  pt: API de reserva de quadras esportivas que garante que duas pessoas nunca reservem a mesma quadra em horários sobrepostos, mesmo com requisições simultâneas.
+highlights:
+  en:
+    - Clean Architecture with the domain isolated from frameworks
+    - Optimistic locking proven by a dedicated concurrency test
+    - Unconfirmed bookings expire automatically via RabbitMQ TTL and dead-letter queue, with no cron job
+  pt:
+    - Clean Architecture com o domínio isolado dos frameworks
+    - Lock otimista comprovado por um teste de concorrência dedicado
+    - Reservas não confirmadas expiram sozinhas via TTL e dead-letter queue do RabbitMQ, sem cron job
+stack: [Java 21, Spring Boot, Spring Security, JWT, RabbitMQ, PostgreSQL, Actuator]
+repos:
+  - label: GitHub
+    url: https://github.com/Rangeldev73/courtflow

@@ -1,0 +1,64 @@
+---
+import { type Lang, useTranslations } from '../i18n/ui';
+import { skills } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const groups = [
+  { title: t('skills.main'), items: skills.main, strong: true },
+  { title: t('skills.also'), items: skills.also, strong: false },
+  { title: t('skills.tools'), items: skills.tools, strong: false },
+];
+---
+
+<section id="skills" class="section container">
+  <h2>{t('skills.title')}</h2>
+  {
+    groups.map((group) => (
+      <div class="group">
+        <h3>{group.title}</h3>
+        <ul class:list={['chips', { strong: group.strong }]}>
+          {group.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .group + .group {
+    margin-top: 1.5rem;
+  }
+  h3 {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 0.6rem;
+    font-weight: 600;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .chips li {
+    font-family: var(--font-mono);
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 0.82rem;
+  }
+  .chips.strong li {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>

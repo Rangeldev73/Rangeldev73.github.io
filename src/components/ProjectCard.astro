@@ -1,0 +1,97 @@
+---
+// Card for a single project.
+// CollectionEntry<'projects'> is a type Astro generates from the schema.
+import type { CollectionEntry } from 'astro:content';
+import { type Lang, useTranslations } from '../i18n/ui';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+  compact?: boolean;
+}
+
+const { project, lang, compact = false } = Astro.props;
+const { title, summary, highlights, stack, repos, demo } = project.data;
+const t = useTranslations(lang);
+---
+
+<article class:list={['card', { compact }]}>
+  <h3>{title}</h3>
+  <p class="summary">{summary[lang]}</p>
+  {
+    !compact && (
+      <ul class="highlights">
+        {highlights[lang].map((item) => <li>{item}</li>)}
+      </ul>
+    )
+  }
+  <ul class="stack" aria-label="Tech stack">
+    {stack.map((tech) => <li>{tech}</li>)}
+  </ul>
+  <div class="links">
+    {demo && <a class="btn primary small" href={demo} target="_blank" rel="noopener">{t('projects.demo')}</a>}
+    {
+      repos.map((repo) => (
+        <a class="btn small" href={repo.url} target="_blank" rel="noopener">
+          {repo.label}
+        </a>
+      ))
+    }
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    transition: border-color 0.15s;
+  }
+  .card:hover {
+    border-color: var(--accent);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .summary {
+    margin: 0;
+    color: var(--muted);
+  }
+  .highlights {
+    margin: 0;
+    color: var(--text);
+    padding-left: 1.1rem;
+    font-size: 0.95rem;
+  }
+  .highlights li + li {
+    margin-top: 0.35rem;
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .stack li {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+</style>

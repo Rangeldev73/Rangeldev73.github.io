@@ -1,0 +1,19 @@
+title: Order Processing System
+featured: true
+order: 2
+summary:
+  en: Order processing across 4 independent Spring Boot microservices, where payment and inventory must agree on the outcome without a shared transaction.
+  pt: Processamento de pedidos com 4 microsserviços Spring Boot independentes, em que pagamento e estoque precisam concordar com o resultado sem uma transação compartilhada.
+highlights:
+  en:
+    - Choreographed saga with compensation when any participant fails
+    - Idempotent consumers and dead-letter queues for duplicated or failed messages
+    - Circuit breaker on synchronous calls and optimistic locking for concurrency-safe stock reservation
+  pt:
+    - Saga coreografada com compensação quando qualquer participante falha
+    - Consumidores idempotentes e dead-letter queues para mensagens duplicadas ou com falha
+    - Circuit breaker nas chamadas síncronas e lock otimista para reservar estoque com segurança sob concorrência
+stack: [Java 21, Spring Boot, RabbitMQ, PostgreSQL, Resilience4j, JUnit 5, Mockito, Docker Compose]
+repos:
+  - label: GitHub
+    url: https://github.com/Rangeldev73/order-processing-system

@@ -1,0 +1,16 @@
+---
+import { type Lang, useTranslations } from '../i18n/ui';
+import { about } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="about" class="section container">
+  <h2>{t('about.title')}</h2>
+  {about[lang].map((paragraph) => <p class="prose">{paragraph}</p>)}
+</section>
