@@ -1,6 +1,6 @@
 title: Price Monitor
 featured: false
-order: 10
+order: 100
 summary:
   en: Scrapes product prices on a schedule, stores the price history and alerts when a price drops.
   pt: Coleta preços de produtos periodicamente, guarda o histórico e avisa quando o preço cai.

@@ -1,6 +1,6 @@
 title: Rajo Finance
 featured: true
-order: 4
+order: 50
 summary:
   en: Personal finance app in daily use, with a Spring Boot REST API and a React frontend, deployed on Railway and Vercel.
   pt: App de finanças pessoais em uso no dia a dia, com API REST em Spring Boot e frontend em React, publicado no Railway e na Vercel.

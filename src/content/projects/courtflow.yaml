@@ -1,6 +1,6 @@
 title: CourtFlow
 featured: true
-order: 3
+order: 40
 summary:
   en: Sports court booking API that guarantees two people can never book the same court for overlapping slots, even under concurrent requests.
   pt: API de reserva de quadras esportivas que garante que duas pessoas nunca reservem a mesma quadra em horários sobrepostos, mesmo com requisições simultâneas.

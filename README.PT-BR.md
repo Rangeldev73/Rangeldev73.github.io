@@ -23,7 +23,7 @@ Cada projeto é um arquivo YAML em `src/content/projects/`. Crie um arquivo novo
 ```yaml
 title: Meu Projeto Novo
 featured: true        # true = card em destaque, false = lista "Mais projetos"
-order: 5              # números menores aparecem primeiro
+order: 60             # números menores aparecem primeiro (de 10 em 10 sobra espaço)
 summary:
   en: One or two sentences about what it does.
   pt: Uma ou duas frases sobre o que ele faz.

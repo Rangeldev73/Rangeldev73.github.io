@@ -34,7 +34,7 @@ export const about: Record<Lang, string[]> = {
 };
 
 export const skills = {
-  main: ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'Maven', 'PostgreSQL', 'RabbitMQ', 'Docker'],
+  main: ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'Maven', 'PostgreSQL', 'RabbitMQ', 'Kafka', 'Redis', 'Docker'],
   also: ['Python', 'C', 'TypeScript', 'React', 'Vite', 'Tailwind', 'MySQL', 'SQLite', 'Django', 'Linux', 'Git'],
   tools: [
     'JWT',
@@ -44,6 +44,10 @@ export const skills = {
     'Micrometer Tracing + Zipkin',
     'JUnit 5',
     'Mockito',
+    'Testcontainers',
+    'Prometheus + Grafana',
+    'k6',
+    'GitHub Actions',
     'Docker Compose',
     'Railway',
     'Vercel',

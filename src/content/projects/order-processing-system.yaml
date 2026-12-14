@@ -1,6 +1,6 @@
 title: Order Processing System
 featured: true
-order: 2
+order: 30
 summary:
   en: Order processing across 4 independent Spring Boot microservices, where payment and inventory must agree on the outcome without a shared transaction.
   pt: Processamento de pedidos com 4 microsserviços Spring Boot independentes, em que pagamento e estoque precisam concordar com o resultado sem uma transação compartilhada.

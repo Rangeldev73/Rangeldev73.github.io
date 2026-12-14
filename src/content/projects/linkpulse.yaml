@@ -1,0 +1,19 @@
+title: LinkPulse
+featured: true
+order: 20
+summary:
+  en: URL shortener with real-time click analytics, built as 3 Spring Boot services connected by Redis and Kafka, where every click is recorded without ever slowing the redirect down.
+  pt: Encurtador de URLs com analytics de cliques em tempo real, feito com 3 serviços Spring Boot ligados por Redis e Kafka, em que cada clique é registrado sem nunca deixar o redirect mais lento.
+highlights:
+  en:
+    - Redis cache-aside on the redirect path took throughput from ~641 to ~4,176 req/s and p95 from 165 ms to 20 ms, measured with k6
+    - Fire-and-forget Kafka pipeline with an idempotent consumer and dead-letter topic; 0 events lost under load
+    - Distributed rate limiting with a Redis Lua script, Testcontainers integration tests, Prometheus + Grafana and CI/CD to GHCR
+  pt:
+    - Cache-aside com Redis no redirect levou a vazão de ~641 para ~4.176 req/s e o p95 de 165 ms para 20 ms, medido com k6
+    - Pipeline Kafka fire-and-forget com consumidor idempotente e dead-letter topic; 0 eventos perdidos sob carga
+    - Rate limiting distribuído com script Lua no Redis, testes de integração com Testcontainers, Prometheus + Grafana e CI/CD para o GHCR
+stack: [Java 25, Spring Boot, Kafka, Redis, PostgreSQL, Testcontainers, Prometheus, Grafana, k6, GitHub Actions]
+repos:
+  - label: GitHub
+    url: https://github.com/Rangeldev73/linkpulse

@@ -23,7 +23,7 @@ Each project is one YAML file in `src/content/projects/`. Create a new file (the
 ```yaml
 title: My New Project
 featured: true        # true = featured card, false = "More projects" list
-order: 5              # lower numbers appear first
+order: 60             # lower numbers appear first (gaps of 10 leave room to insert)
 summary:
   en: One or two sentences about what it does.
   pt: Uma ou duas frases sobre o que ele faz.
